@@ -595,6 +595,29 @@ function showDay(i){
 }
 
 document.body.classList.add('js-tabs');
+
+function dataUriToBlobUrl(src){
+  const commaIdx = src.indexOf(',');
+  const meta = src.substring(5, commaIdx);
+  const mime = meta.split(';')[0];
+  const b64 = src.substring(commaIdx + 1);
+  const byteChars = atob(b64);
+  const byteNumbers = new Array(byteChars.length);
+  for (let i = 0; i < byteChars.length; i++) {
+    byteNumbers[i] = byteChars.charCodeAt(i);
+  }
+  const byteArray = new Uint8Array(byteNumbers);
+  const blob = new Blob([byteArray], {type: mime});
+  return URL.createObjectURL(blob);
+}
+
+document.querySelectorAll('a.doc-link[href^="data:"]').forEach(a=>{
+  try{
+    a.href = dataUriToBlobUrl(a.getAttribute('href'));
+  } catch(e){
+    console.error('doc link conversion failed', e);
+  }
+});
 </script>
 
 </body>
