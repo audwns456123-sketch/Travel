@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MJ ♥ 정은 허니문 가이드</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
 <style>
   :root{
     --bg:#f2f2f7;
@@ -168,9 +169,63 @@
   }
 
   footer{ text-align:center; color:var(--sub); font-size:11.5px; padding:20px; max-width:640px; margin:0 auto; }
+
+  #lockGate{
+    position:fixed; inset:0; z-index:9999;
+    background:linear-gradient(135deg,#1c1c1e,#3a3a3c);
+    display:flex; align-items:center; justify-content:center;
+    flex-direction:column; gap:16px; padding:24px;
+  }
+  #lockGate .lock-icon{font-size:44px;}
+  #lockGate h2{color:white; font-size:20px; margin:0;}
+  #lockGate p{color:#c7c7cc; font-size:13px; margin:0; text-align:center;}
+  #lockGate input{
+    width:220px; text-align:center; font-size:22px; letter-spacing:4px;
+    padding:14px; border-radius:14px; border:none; outline:none;
+    font-family:-apple-system,sans-serif;
+  }
+  #lockGate button{
+    width:220px; padding:14px; border-radius:14px; border:none;
+    background:var(--blue); color:white; font-size:16px; font-weight:700;
+    font-family:inherit; cursor:pointer;
+  }
+  #lockGate .err{color:#ff6961; font-size:12.5px; height:16px;}
+  body.locked > *:not(#lockGate){ display:none !important; }
 </style>
 </head>
 <body>
+
+<div id="lockGate">
+  <div class="lock-icon">🔒</div>
+  <h2>MJ ♥ 정은 허니문</h2>
+  <p>비밀번호를 입력해주세요</p>
+  <input type="password" inputmode="numeric" id="pwInput" maxlength="10" autofocus placeholder="••••••">
+  <div class="err" id="pwErr"></div>
+  <button onclick="checkPw()">확인</button>
+</div>
+
+<script>
+(function(){
+  const CORRECT = "260405";
+  if(localStorage.getItem('hm_unlocked') === 'yes'){
+    document.getElementById('lockGate').style.display = 'none';
+  } else {
+    document.body.classList.add('locked');
+    document.getElementById('lockGate').style.display = 'flex';
+  }
+  window.checkPw = function(){
+    const val = document.getElementById('pwInput').value;
+    if(val === CORRECT){
+      localStorage.setItem('hm_unlocked', 'yes');
+      document.body.classList.remove('locked');
+      document.getElementById('lockGate').style.display = 'none';
+    } else {
+      document.getElementById('pwErr').textContent = '비밀번호가 틀렸어요';
+    }
+  };
+  document.getElementById('pwInput').addEventListener('keydown', function(e){ if(e.key==='Enter') checkPw(); });
+})();
+</script>
 
 <div class="topbar">
   <h1>MJ ♥ 정은 허니문</h1>
